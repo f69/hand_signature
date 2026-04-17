@@ -57,6 +57,9 @@ class HandSignature extends StatelessWidget {
   /// Optional callback function invoked when a signature path drawing ends (pointer up or cancel event).
   final VoidCallback? onPointerUp;
 
+  /// Clip drawing to widget bounds.
+  final bool clip;
+
   /// Creates a [HandSignature] widget.
   ///
   /// [key] Controls how one widget replaces another widget in the tree.
@@ -70,7 +73,7 @@ class HandSignature extends StatelessWidget {
   /// [onPointerUp] Callback for when drawing ends.
   /// [supportedDevices] The set of pointer device types to recognize.
   const HandSignature({
-    Key? key,
+    super.key,
     required this.control,
     @Deprecated(
         'This property is deprecated since 3.1.0. Use the `drawer` property instead to specify the drawing type and style.')
@@ -88,7 +91,8 @@ class HandSignature extends StatelessWidget {
     this.onPointerDown,
     this.onPointerUp,
     this.supportedDevices,
-  }) : super(key: key);
+    this.clip = true,
+  });
 
   void _startPath(Offset point, double pressure) {
     if (!control.hasActivePath) {
@@ -112,38 +116,38 @@ class HandSignature extends StatelessWidget {
       maxStrokeWidth: maxWidth,
     );
 
-    return ClipRRect(
-      child: RawGestureDetector(
-        gestures: <Type, GestureRecognizerFactory>{
-          _SingleGestureRecognizer:
-              GestureRecognizerFactoryWithHandlers<_SingleGestureRecognizer>(
-            () => _SingleGestureRecognizer(
-                debugOwner: this, supportedDevices: supportedDevices),
-            (instance) {
-              instance.onStart =
-                  (position, pressure) => _startPath(position, pressure);
-              instance.onUpdate = (position, pressure) =>
-                  control.alterPath(position, pressure: pressure);
-              instance.onEnd =
-                  (position, pressure) => _endPath(position, pressure);
-            },
-          ),
-        },
-        child: HandSignaturePaint(
-          control: control,
-          drawer: drawer ??
-              switch (type) {
-                SignatureDrawType.line =>
-                  LineSignatureDrawer(color: color, width: width),
-                SignatureDrawType.arc => ArcSignatureDrawer(
-                    color: color, width: width, maxWidth: maxWidth),
-                SignatureDrawType.shape => ShapeSignatureDrawer(
-                    color: color, width: width, maxWidth: maxWidth),
-              },
-          onSize: control.notifyDimension,
+    final result = RawGestureDetector(
+      gestures: <Type, GestureRecognizerFactory>{
+        _SingleGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<_SingleGestureRecognizer>(
+          () => _SingleGestureRecognizer(
+              debugOwner: this, supportedDevices: supportedDevices),
+          (instance) {
+            instance.onStart =
+                (position, pressure) => _startPath(position, pressure);
+            instance.onUpdate = (position, pressure) =>
+                control.alterPath(position, pressure: pressure);
+            instance.onEnd =
+                (position, pressure) => _endPath(position, pressure);
+          },
         ),
+      },
+      child: HandSignaturePaint(
+        control: control,
+        drawer: drawer ??
+            switch (type) {
+              SignatureDrawType.line =>
+                LineSignatureDrawer(color: color, width: width),
+              SignatureDrawType.arc => ArcSignatureDrawer(
+                  color: color, width: width, maxWidth: maxWidth),
+              SignatureDrawType.shape => ShapeSignatureDrawer(
+                  color: color, width: width, maxWidth: maxWidth),
+            },
+        onSize: control.notifyDimension,
       ),
     );
+
+    return clip ? ClipRect(child: result) : result;
   }
 }
 

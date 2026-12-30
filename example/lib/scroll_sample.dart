@@ -1,9 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hand_signature/signature.dart';
 
 class ScrollSample extends StatefulWidget {
+  const ScrollSample({super.key});
+
   @override
-  _ScrollSampleState createState() => _ScrollSampleState();
+  State<ScrollSample> createState() => _ScrollSampleState();
 }
 
 class _ScrollSampleState extends State<ScrollSample> {
@@ -22,7 +24,7 @@ class _ScrollSampleState extends State<ScrollSample> {
             ? BouncingScrollPhysics()
             : NeverScrollableScrollPhysics(),
         children: <Widget>[
-          Container(
+          SizedBox(
             height: MediaQuery.of(context).size.height * 0.35,
             child: Center(
               child: Text('Scroll Test'),
@@ -33,7 +35,7 @@ class _ScrollSampleState extends State<ScrollSample> {
             color: Colors.white,
             child: HandSignature(
               control: control,
-              type: SignatureDrawType.shape,
+              // type: SignatureDrawType.shape,
               onPointerDown: () {
                 setState(() {
                   scrollEnabled = false;

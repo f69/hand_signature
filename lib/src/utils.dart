@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../signature.dart';
 
@@ -515,7 +515,7 @@ class PathUtil {
   /// Returns a new, scaled [Path].
   static Path scalePath(Path data, double ratio) {
     final transform = Matrix4.identity();
-    transform.scale(ratio, ratio);
+    transform.scaleByDouble(ratio, ratio, ratio, 1);
     return data.transform(transform.storage);
   }
 
@@ -550,7 +550,7 @@ class PathUtil {
   static List<Path> translatePaths(List<Path> data, Offset location) {
     final output = <Path>[];
     final transform = Matrix4.identity();
-    transform.translate(location.dx, location.dy);
+    transform.translateByDouble(location.dx, location.dy, 0, 1);
     for (final path in data) {
       output.add(path.transform(transform.storage));
     }

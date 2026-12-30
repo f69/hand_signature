@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hand_signature/signature.dart';
 import 'package:signature_example/custom_sample.dart';
@@ -8,7 +8,7 @@ import 'package:signature_example/scroll_sample.dart';
 
 void main() => runApp(MyApp());
 
-HandSignatureControl control = new HandSignatureControl();
+HandSignatureControl control = HandSignatureControl();
 ValueNotifier<String?> svg = ValueNotifier<String?>(null);
 ValueNotifier<ByteData?> rawImage = ValueNotifier<ByteData?>(null);
 ValueNotifier<Map?> savedState = ValueNotifier<Map?>(null);
@@ -17,6 +17,8 @@ ValueNotifier<int> pageIndex = ValueNotifier<int>(0);
 const aspectRatio = 4 / 3;
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -79,6 +81,8 @@ class MyApp extends StatelessWidget {
 }
 
 class SignatureExample extends StatelessWidget {
+  const SignatureExample({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Padding(
